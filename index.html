@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Para ti, en Navidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --noche: #14213d;
+      --cielo: #27365e;
+      --papel: #fbf3e4;
+      --tinta: #3b2a30;
+      --lacre: #a4243b;
+      --oro: #f2c879;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(var(--noche), var(--cielo)) fixed;
+      color: var(--papel);
+      font: 500 1.2rem/1.65 "Cormorant Garamond", Georgia, serif;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    h1 { font: 600 2.6rem/1.2 "Dancing Script", cursive; color: var(--oro); }
+    #inicio {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    #sobre {
+      width: min(300px, 85vw);
+      aspect-ratio: 3 / 2;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      background:
+        linear-gradient(to bottom right, transparent 49.6%, #e8d9bd 50%) left/50% 100% no-repeat,
+        linear-gradient(to bottom left, transparent 49.6%, #e8d9bd 50%) right/50% 100% no-repeat,
+        var(--papel);
+      box-shadow: 0 0 60px #f2c87955;
+    }
+    #sobre::after {
+      content: "♥";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      translate: -50% -50%;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--lacre);
+      color: var(--papel);
+      font-size: 2rem;
+      line-height: 64px;
+      animation: latido 1.4s infinite;
+    }
+    @keyframes latido { 15% { scale: 1.15 } 30% { scale: 1 } }
+    #carta {
+      display: none;
+      max-width: 34rem;
+      margin: 1rem auto 5rem;
+      background: var(--papel);
+      color: var(--tinta);
+      padding: 2rem 1.5rem;
+      border-radius: 6px;
+      box-shadow: 0 0 60px #f2c87944;
+    }
+    #carta h1 { color: var(--lacre); margin-bottom: 1rem; }
+    #carta p { margin-bottom: 1.2rem; }
+    #carta .firma { font: 600 1.8rem/1.4 "Dancing Script", cursive; color: var(--lacre); }
+    #musica {
+      display: none;
+      position: fixed;
+      right: 1rem;
+      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      z-index: 3;
+      border: 0;
+      border-radius: 2rem;
+      padding: .6rem 1.1rem;
+      background: var(--lacre);
+      color: var(--papel);
+      font: 500 1rem/1.2 "Cormorant Garamond", Georgia, serif;
+    }
+    #estado {
+      display: none;
+      position: fixed;
+      left: 1rem;
+      right: 6rem;
+      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      z-index: 3;
+      font-size: .85rem;
+      text-shadow: 0 1px 4px #000;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      canvas { display: none; }
+      #sobre::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="nieve" aria-hidden="true"></canvas>
+  <section id="inicio">
+    <h1>Esta Navidad</h1>
+    <button id="sobre" aria-label="Abrir la carta"></button>
+    <p>Toca el corazón y sube el volumen</p>
+  </section>
+
+  <main id="carta">
+    <h1>Esta Navidad</h1>
+    <p><em>Diciembre, veinticuatro.</em> En la temporada donde se cumplen los deseos, donde la gente sueña despierta en los días de frío, ahí estoy yo, pensando en ti y escribiéndote con todo mi esmero.</p>
+    <p>Siempre estuve a gusto con mi soledad, aunque casi siempre añoré un amor eterno. Hasta que me descuidé y me atrapaste. En uno de mis días más horribles me regalaste una sonrisa, y con ella alegraste mi día y mi corazón. Desde entonces aquí me tienes, escribiéndote cartas de amor.</p>
+    <p>No sé qué tiene esta Navidad, pero me hace pensar más en ti. En lo bonito que sería abrazarte mientras hace frío, robarte un beso sin avisar, reírnos por cualquier tontería y no tener prisa por llegar a ningún lugar. No necesito una Navidad perfecta, solo tenerte cerca.</p>
+    <p>Queríamos pasar juntos esta noche, pero la vida nos llevó por viajes distintos. Te prometí ir a verte y me duele pensar que quizá no pueda lograrlo. Perdóname, no son las ganas las que me faltan.</p>
+    <p>Así que aquí estoy, bajo una sábana de recuerdos, imaginando lo que no puedo tocar y deseando escuchar un "te amo" que salga de tu boca y termine en mi corazón. Te extraño, y ojalá tú también me extrañes.</p>
+    <p>Gracias por escucharme, por hacerme sonreír y por ser alguien con quien siempre puedo contar. Deseo que esta Navidad te traiga la misma alegría y el mismo cariño que tú regalas. Que Dios ilumine tus pasos y nunca dudes de lo mucho que vales.</p>
+    <p>Justo en las fechas donde todo se cumple, yo espero mi milagro: que nuestras vidas vuelvan a encontrarse, para darte el abrazo que nos debemos y seguir creando recuerdos juntos.</p>
+    <p class="firma">Feliz Navidad, mi amor. Te amo, y espero que estas palabras te gusten.</p>
+  </main>
+
+  <audio id="a" preload="auto" loop>
+    <source src="./love._wave_to_earth.mp3" type="audio/mpeg">
+  </audio>
+  <span id="estado"></span>
+  <button id="musica">Pausar música</button>
+
+  <script>
+    const inicio = document.getElementById('inicio');
+    const carta = document.getElementById('carta');
+    const sobre = document.getElementById('sobre');
+    const boton = document.getElementById('musica');
+    const estado = document.getElementById('estado');
+    const audio = document.getElementById('a');
+    function iniciarMusica() {
+      estado.style.display = 'block';
+      estado.textContent = 'love. — wave to earth';
+      audio.play().catch(() => {
+        estado.textContent = 'Toca “Poner música” para escuchar.';
+      });
+    }
+
+    sobre.addEventListener('click', () => {
+      inicio.style.display = 'none';
+      carta.style.display = 'block';
+      boton.style.display = 'block';
+      window.scrollTo(0, 0);
+      iniciarMusica();
+    });
+
+    boton.addEventListener('click', () => {
+      if (!audio.src) iniciarMusica();
+      else if (audio.paused) audio.play();
+      else audio.pause();
+    });
+
+    audio.addEventListener('play', () => boton.textContent = 'Pausar música');
+    audio.addEventListener('pause', () => boton.textContent = 'Poner música');
+
+    const canvas = document.getElementById('nieve');
+    const ctx = canvas.getContext('2d');
+    const flakes = Array.from({ length: 70 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 2 + .8,
+      v: Math.random() * .0012 + .0005
+    }));
+
+    function nieve(t) {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      ctx.fillStyle = 'rgba(255,255,255,.75)';
+      for (const p of flakes) {
+        p.y = (p.y + p.v) % 1;
+        ctx.beginPath();
+        ctx.arc(p.x * canvas.width + Math.sin(t / 900 + p.r * 5) * 8, p.y * canvas.height, p.r, 0, 7);
+        ctx.fill();
+      }
+      requestAnimationFrame(nieve);
+    }
+    requestAnimationFrame(nieve);
+  </script>
+</body>
+</html>
